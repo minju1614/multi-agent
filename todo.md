@@ -1,11 +1,22 @@
-# Todo
+# TODO
 
-- [ ] sample notices를 정한다.
-- [ ] 사실 추출 에이전트 함수를 만든다.
-- [ ] 일정 분류 에이전트 함수를 만든다.
-- [ ] 안내문 작성 에이전트 함수를 만든다.
-- [ ] 검토자 에이전트 함수를 만든다.
-- [ ] 전체 흐름을 실행하는 main 함수를 만든다.
-- [ ] 결과를 Markdown 표로 출력한다.
-- [ ] Playwright CLI로 HTML 자료 또는 출력 화면을 확인한다.
-- [ ] README에 실행 방법을 쓴다.
+## 우선순위 높음
+
+- [ ] Create `my_agent.py` (marketing KPI agent)
+- [ ] Implement KPI calculations and analysis
+- [ ] Add CLI example and sample data
+
+## 우선순위 중간
+
+- [ ] Integrate agent docs into `context.md`
+- [ ] Add basic tests / run instructions
+
+## 우선순위 낮음
+
+- [ ] Improve report formatting
+- [ ] Add CSV schema validator
+
+## 완료됨
+
+- [x] 완료된 작업 1
+
