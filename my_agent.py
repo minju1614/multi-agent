@@ -15,6 +15,9 @@ import csv
 import json
 from pathlib import Path
 from typing import Dict, List
+import sys
+import subprocess
+from pathlib import Path as _Path
 
 
 def calc_kpis(row: Dict[str, float]) -> Dict[str, float]:
@@ -30,6 +33,7 @@ def calc_kpis(row: Dict[str, float]) -> Dict[str, float]:
     cpc = (cost / clicks) if clicks else float("inf")
     roas = (revenue / cost) if cost else float("inf")
 
+    # return both uppercase and lowercase keys for compatibility with UI
     return {
         "impressions": impressions,
         "clicks": clicks,
@@ -41,6 +45,12 @@ def calc_kpis(row: Dict[str, float]) -> Dict[str, float]:
         "CPC": round(cpc, 2) if cpc != float("inf") else None,
         "CPA": round(cpa, 2) if cpa != float("inf") else None,
         "ROAS": round(roas, 2) if roas != float("inf") else None,
+        # lowercase aliases used by `app.py`
+        "ctr": round(ctr, 2),
+        "cr": round(cr, 2),
+        "cpc": round(cpc, 2) if cpc != float("inf") else None,
+        "cpa": round(cpa, 2) if cpa != float("inf") else None,
+        "roas": round(roas, 2) if roas != float("inf") else None,
     }
 
 
@@ -155,7 +165,24 @@ def main():
     p = argparse.ArgumentParser(description="Marketing KPI Agent")
     p.add_argument("--file", help="CSV file with marketing metrics")
     p.add_argument("--data", choices=["sample"], help="use sample data")
+    p.add_argument("--serve", action="store_true", help="Launch Streamlit app (app.py)")
     args = p.parse_args()
+
+    # Serve Streamlit app if requested
+    if getattr(args, "serve", False):
+        app_path = _Path("app.py")
+        if not app_path.exists():
+            print(f"{app_path.resolve()}가 존재하지 않습니다. 먼저 `app.py`를 생성하세요.")
+            return
+
+        # try running via `python -m streamlit run app.py` so it works without PATH
+        cmd = [sys.executable, "-m", "streamlit", "run", str(app_path)]
+        try:
+            subprocess.run(cmd)
+        except FileNotFoundError:
+            print("Streamlit을 찾을 수 없습니다. 다음 명령으로 설치하세요:")
+            print(f"{sys.executable} -m pip install -r requirements.txt")
+        return
 
     if args.data == "sample":
         datasets = sample_data()
